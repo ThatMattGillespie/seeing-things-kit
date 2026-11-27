@@ -180,6 +180,23 @@ a { color: inherit; }
 
 /* 7 · close */
 .close { padding-top: 168px; padding-bottom: 136px; }
+.patron { display: grid; grid-template-columns: 6fr 5fr auto; gap: 40px; align-items: end; margin-top: 72px; padding: 36px 40px; background: var(--ink); color: var(--white); border-radius: 2px; }
+.patron .k { color: #FFD28D; }
+.patron h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1; letter-spacing: -.035em; margin-top: 12px; max-width: 16ch; }
+.patron p { font-size: 17px; color: rgba(254,254,254,.84); max-width: 40ch; }
+.patron .btn { background: var(--white); color: var(--ink); white-space: nowrap; } .patron .btn:hover { background: #E8F7F5; }
+.venue { padding-top: 136px; padding-bottom: 136px; }
+.venue-head { display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: end; }
+.venue-head h2 { font-size: clamp(56px, 7vw, 112px); line-height: .9; letter-spacing: -.05em; margin-top: 14px; }
+.venue-head p { font-size: 19px; color: rgba(254,254,254,.84); max-width: 44ch; } .venue-head p + p { margin-top: 14px; }
+.venue-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; margin-top: 72px; }
+.venue-grid figure { margin: 0; display: flex; flex-direction: column; }
+.venue-grid .v1 { grid-row: span 2; }
+.venue-grid .im { flex: 1; min-height: 0; overflow: hidden; border-radius: 2px; aspect-ratio: 4 / 3; }
+.venue-grid .v1 .im { aspect-ratio: auto; }
+.venue-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.venue-grid figure:hover img { transform: scale(1.03); }
+.venue-facts { border-color: rgba(254,254,254,.24); margin-top: 72px; }
 .close h2 { font-size: clamp(64px, 10vw, 160px); line-height: .86; letter-spacing: -.055em; max-width: 9ch; }
 .close-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; margin-top: 56px; align-items: end; }
 .close-grid p { font-size: 21px; max-width: 34ch; }
@@ -193,6 +210,10 @@ footer .credits { flex-basis: 100%; font-size: 13px; color: rgba(254,254,254,.6)
 footer a { color: var(--white); }
 
 /* draft marker, for review only */
+.ref { font: 500 11px/1 "Fragment Mono", monospace; vertical-align: super; margin-left: 2px; text-decoration: none; color: inherit; opacity: .7; }
+.ref:hover { opacity: 1; text-decoration: underline; }
+.sources { flex-basis: 100%; margin: 18px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; opacity: .72; display: grid; gap: 4px; }
+.sources a { color: inherit; }
 .draft { position: fixed; left: 16px; bottom: 16px; z-index: 60; font: 12px/1.4 "Fragment Mono", monospace; background: #9A5B10; color: #fff; padding: 7px 10px; border-radius: 2px; }
 
 /* reveals */
@@ -216,7 +237,8 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   .hd nav a.t { display: none; }
   .hero .acts { flex-wrap: wrap; gap: 14px 24px; } .free { order: 3; flex-basis: 100%; }
   .ch-head { grid-template-columns: 1fr; } .ch-head .k, .first { grid-column: 1; }
-  .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates { grid-template-columns: 1fr; gap: 32px; }
+  .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates, .venue-head, .venue-grid, .patron { grid-template-columns: 1fr; gap: 32px; }
+  .venue-grid .v1 { grid-row: auto; } .venue-grid .v1 .im { aspect-ratio: 4 / 3; } .patron { padding: 28px 24px; } .venue { padding-top: 88px; padding-bottom: 88px; }
   .ch { padding-top: 104px; } .plates { margin-top: 64px; }
   .uni .coat { height: 360px; }
   .facts { grid-template-columns: 1fr 1fr; }
@@ -234,7 +256,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd" id="hd">
   <a href="https://sensoriaresearch.org" aria-label="Sensoria Research"><img class="logo" src="media/sensoria-logo.png" alt="Sensoria"></a>
-  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="btn" href="#rsvp">RSVP</a></nav>
+  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="t" href="#venue">The venue</a><a class="btn" href="#rsvp" data-checkout>RSVP</a></nav>
 </header>
 
 <main id="main">
@@ -245,8 +267,8 @@ html.flat .open { --e: 1 !important; height: 70vw; }
         <p class="eyebrow">Frontier Phenomenology @ Miami Art Week</p>
         <h1 class="d fr"><span>Seeing</span><span>Things</span></h1>
         <p class="lede">An evening exploring two novel psychedelics that science has yet to map.</p>
-        <dl class="when"><div><dt class="k">When</dt><dd>Sun, Dec 6 · 6 pm</dd></div><div><dt class="k">Where</dt><dd>Air Mia, Miami</dd></div></dl>
-        <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members</span><a class="lnk" href="#evening">The evening</a></div>
+        <dl class="when"><div><dt class="k">When</dt><dd>Sun, Dec 6 · 6 pm</dd></div><div><dt class="k">Where</dt><dd>AIRE Miami</dd></div></dl>
+        <div class="acts"><a class="btn" href="#rsvp" data-checkout>RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members · membership $1,000</span><a class="lnk" href="#evening">The evening</a></div>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="plane" style="--z:.1;--f:.2"><figure class="print" style="right:4%;top:4%;width:34%"><img src="media/boophone-flower-photo.jpg" alt=""></figure></div>
@@ -283,14 +305,14 @@ html.flat .open { --e: 1 !important; height: 70vw; }
     <div class="ch-body">
       <h3 class="d rv">A mushroom known for visions of tiny people</h3>
       <div class="txt rv">
-        <p>In southwest China, a wild bolete with a rose-red cap and yellow pores is a familiar sight in markets. It is also known for something stranger: people report seeing crowds of tiny people, on tables, on walls, at their feet. <span class="src">source: case reports</span></p>
-        <p>The species was only formally described in <span class="src">year, source</span>. What it does to perception, and why so many people report the same vision, has never been mapped. Sensoria's study will be the first.</p>
-        <p class="night"><b>On the night:</b> the research team on how the study will work, from fieldwork in Yunnan to the lab. <span class="src">speakers TBC</span></p>
+        <p>In southwest China, a wild bolete with a rose-red cap and yellow pores is a familiar sight in markets. It is also known for something stranger: people report seeing crowds of tiny people, on tables, on walls, at their feet.<a class="ref" href="#src-1" aria-label="Source 1">1</a> Hospitals in Yunnan see these cases every year, and in 2026 a University of Utah team traced them to this one species.<a class="ref" href="#src-2" aria-label="Source 2">2</a></p>
+        <p>The species was only formally described in 2015.<a class="ref" href="#src-3" aria-label="Source 3">3</a> What it does to perception, and why so many people report the same vision, has never been mapped. Sensoria's study will be the first.</p>
+        <p class="night"><b>On the night:</b> Cody Gibbons and Leo Christov-Moore present the science, and how the study will work, from fieldwork in Yunnan to the lab.</p>
       </div>
     </div>
     <div class="plates">
       <figure class="plate rv"><div class="im"><img src="media/lanmaoa-specimen.png" alt="A single Lanmaoa asiatica bolete"></div><figcaption class="cap"><b>Fig. 2</b><i>Lanmaoa asiatica</i>. Rose-red cap, yellow pores, stem flushed red toward the base.</figcaption></figure>
-      <figure class="plate marks rv"><div class="im"><dl><div><dt class="k">Cap</dt><dd>Dusty rose to brick red, matte</dd></div><div><dt class="k">Underside</dt><dd>Lemon-yellow pores, no gills</dd></div><div><dt class="k">Stem</dt><dd>Yellow at the top, flushing red toward a swollen base</dd></div><div><dt class="k">Flesh</dt><dd>Pale yellow, bruising blue where cut</dd></div><div><dt class="k">Habitat</dt><dd>Under Yunnan pine, southwest China</dd></div></dl></div><figcaption class="cap"><b>Fig. 3</b>Field marks. <span class="src">to check with the research team</span></figcaption></figure>
+      <figure class="plate marks rv"><div class="im"><dl><div><dt class="k">Cap</dt><dd>Dusty rose to brick red, matte</dd></div><div><dt class="k">Underside</dt><dd>Lemon-yellow pores, no gills</dd></div><div><dt class="k">Stem</dt><dd>Yellow at the top, flushing red toward a swollen base</dd></div><div><dt class="k">Flesh</dt><dd>Pale yellow, bruising blue where cut</dd></div><div><dt class="k">Habitat</dt><dd>Under Yunnan pine, southwest China</dd></div></dl></div><figcaption class="cap"><b>Fig. 3</b>Field marks, after the species description.<a class="ref" href="#src-3" aria-label="Source 3">3</a></figcaption></figure>
     </div>
     <div class="walkers" aria-hidden="true"><img src="media/figurines.png" alt=""></div>
   </section>
@@ -308,9 +330,9 @@ html.flat .open { --e: 1 !important; height: 70vw; }
         <div class="glass" id="glass"><img src="media/boophone-mirror.jpg" alt="An antique hand mirror reflecting a spherical pink-red Boophone flower head"></div>
         <div class="txt rv">
           <h3 class="d" style="font-size:clamp(36px,3.4vw,56px);line-height:1;letter-spacing:-.035em;max-width:14ch">A bulb reported to call ancestors, but only through mirrors</h3>
-          <p style="font-size:21px;margin-top:24px;max-width:40ch">Across Southern Africa, healers use the bulb of <i>Boophone disticha</i> to contact ancestral spirits. Some describe visions that appear in mirrors. <span class="src">Eli's account, with permission</span></p>
+          <p style="font-size:21px;margin-top:24px;max-width:40ch">Across Southern Africa, healers use the bulb of <i>Boophone disticha</i> to contact ancestral spirits. Some describe visions that appear in mirrors: patients are seated before a mirror or a white cloth, and what they see is read for messages.<a class="ref" href="#src-4" aria-label="Source 4">4</a><a class="ref" href="#src-5" aria-label="Source 5">5</a></p>
           <p style="font-size:21px;margin-top:18px;max-width:40ch">Almost nothing is known about how it affects consciousness and the brain. Sensoria's study will be the first to measure it.</p>
-          <p class="night"><b>On the night:</b> photographs and notes from fieldwork in the highlands of Lesotho, by E.S. Elster.</p>
+          <p class="night"><b>On the night:</b> Cody Gibbons and Leo Christov-Moore present what is known so far, with photographs and notes from fieldwork in the highlands of Lesotho by E.S. Elster.</p>
         </div>
       </div>
       <div class="plates">
@@ -323,14 +345,38 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <!-- 4 · The evening -->
   <section class="eve" id="evening" data-scrub>
     <div class="pin">
-      <div class="eve-head wrap"><h2 class="d fr">The evening</h2><p>One night at Air Mia: a house, a backyard and a nightclub. Keep scrolling. <span class="src">times are a draft</span></p></div>
+      <div class="eve-head wrap"><h2 class="d fr">The evening</h2><p>One night at AIRE Miami, open to the sky: live painting, talks, then a party. Keep scrolling.</p></div>
       <div class="track" id="track">
-        <article class="slot"><div class="im"><img src="media/ph-hug.jpg" alt="Guests greeting each other at a Sensoria event"></div><div class="t"><b class="d">6 pm</b><span>The house</span></div><h3>Arrive</h3><p>Meet the artists and the research team.</p></article>
-        <article class="slot"><div class="im"><img src="media/ph-audience.jpg" alt="An audience listening to a talk"></div><div class="t"><b class="d">7 pm</b><span>The backyard</span></div><h3>Talks</h3><p>The two studies, and guest speakers to be announced. Artists paint while the talks run.</p></article>
-        <article class="slot"><div class="im"><img src="media/ph-installation.jpg" alt="An art installation at a Sensoria event"></div><div class="t"><b class="d">9 pm</b><span>The backyard</span></div><h3>The reveal</h3><p>A first look at the evening's work.</p></article>
-        <article class="slot"><div class="im"><img src="media/ph-conclave.jpg" alt="Lights and music at night"></div><div class="t"><b class="d">9:15</b><span>The nightclub</span></div><h3>Until late</h3><p>The nightclub opens. DJs to be announced.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-hug.jpg" alt="Guests greeting each other at a Sensoria event"></div><div class="t"><b class="d">4 pm</b><span>Patrons</span></div><h3>Patron Psychedelic Art and Science Salon</h3><p>Patrons arrive early for time with leading psychedelic artists, Cody Gibbons and Leo Christov-Moore before doors.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-installation.jpg" alt="An art installation at a Sensoria event"></div><div class="t"><b class="d">6 pm</b><span>Doors</span></div><h3>Live painting</h3><p>Artists begin painting Labcoat #8 live, and keep going through the night.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-audience.jpg" alt="An audience listening to a talk"></div><div class="t"><b class="d">Then</b><span>Talks</span></div><h3>The two studies</h3><p>Cody Gibbons and Leo Christov-Moore of Sensoria present the science of both substances. Alex Grey speaks too.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-conclave.jpg" alt="Lights and music at night"></div><div class="t"><b class="d">Late</b><span>The party</span></div><h3>Until late</h3><p>Music under the open sky.</p></article>
       </div>
       <div class="rail"><b></b></div>
+    </div>
+  </section>
+
+  <!-- 5 · The venue (photos: AIRE Miami) -->
+  <section class="venue dark" id="venue">
+    <div class="wrap">
+      <div class="venue-head">
+        <div class="rv"><p class="k">The venue · AIRE Miami, Edgewater</p><h2 class="d fr">Open to the sky</h2></div>
+        <div class="rv">
+          <p>AIRE Miami is an open-air nightclub in Edgewater, on the bay between Downtown and the Design District. In its own words, it sits "somewhere between a garden and a club": trees and sky over the floor, a tuned sound system, and covered corners for when the weather turns.</p>
+          <p>For six years the address was Boho. It reopened as AIRE this fall, run by a team with three decades in Miami nightlife.</p>
+        </div>
+      </div>
+      <div class="venue-grid">
+        <figure class="v1 rv"><div class="im"><img src="media/aire-clearing.jpg" alt="The Clearing at AIRE Miami: an open-air floor under trees, with a carved wooden DJ booth lit by hanging lanterns" loading="lazy"></div><figcaption class="cap"><b>The Clearing</b>The heart of the club, with nothing overhead but trees and sky.</figcaption></figure>
+        <figure class="rv"><div class="im"><img src="media/aire-courtyard.jpg" alt="The Courtyard bar at AIRE Miami: carved wood panels, lanterns and a long bar under a wooden canopy" loading="lazy"></div><figcaption class="cap"><b>The Courtyard</b>A full bar under the canopy.</figcaption></figure>
+        <figure class="rv"><div class="im"><img src="media/aire-hideaway.jpg" alt="The Hideaway at AIRE Miami: a covered lounge with cushioned benches, rugs, plants and warm lamps" loading="lazy"></div><figcaption class="cap"><b>The Hideaway</b>A covered lounge just off the floor.</figcaption></figure>
+      </div>
+      <dl class="facts venue-facts rv">
+        <div><dt class="k">Address</dt><dd>111 NE 20th St, Miami</dd></div>
+        <div><dt class="k">Neighbourhood</dt><dd>Edgewater, minutes from Wynwood and the Design District</dd></div>
+        <div><dt class="k">Spaces</dt><dd>Open-air floor, courtyard bar, covered lounge</dd></div>
+        <div><dt class="k">Web</dt><dd><a class="lnk" href="https://airemia.com" style="font-size:inherit">airemia.com</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -346,7 +392,8 @@ html.flat .open { --e: 1 !important; height: 70vw; }
       <p class="k">Also on the night</p>
       <h2 class="d">Frontier phenomenology needs a uniform</h2>
       <p>Artists begin painting a white lab coat live: the first public look at Labcoat #8.</p>
-      <ul class="artists"><li class="tbc">Alex Grey</li><li class="tbc">Allyson Grey</li><li class="tbc">Android Jones</li><li class="tbc">Thumpah Lee</li></ul>
+      <p class="k" style="margin-top:28px">Painting live</p>
+      <ul class="artists" style="margin-top:12px"><li>Alex Grey</li><li>Allyson Grey</li><li>Luke Schroeder</li><li>Thumpah Lee</li></ul>
     </div>
   </section>
 
@@ -354,14 +401,19 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <section class="close wrap" id="rsvp">
     <h2 class="d fr rv">Come see for yourself.</h2>
     <div class="close-grid">
-      <p class="rv">Free for Sensoria members. Space is limited to about 100 guests. The address is sent after you RSVP. Lab coats welcome.</p>
-      <div class="acts rv"><a class="btn" href="#">RSVP <span class="ar">→</span></a><a class="lnk" href="https://sensoriaresearch.org">Become a member</a></div>
+      <p class="rv">Free for Sensoria members. Not a member yet? Membership is $1,000 and includes your place on the night. Space is limited to about 100 guests. Lab coats welcome.</p>
+      <div class="acts rv"><a class="btn" href="#rsvp" data-checkout>Members RSVP <span class="ar">→</span></a><a class="lnk" href="#rsvp" data-checkout data-member>Become a member · $1,000</a></div>
+    </div>
+    <div class="patron rv">
+      <div><p class="k">For members · +$1,000 · from 4 pm</p><h3 class="d">Patron Psychedelic Art and Science Salon</h3></div>
+      <p>Arrive two hours early for an intimate salon with leading psychedelic artists, Cody Gibbons and Leo Christov-Moore, before doors open. Open to Sensoria members for $1,000 on top of membership.</p>
+      <a class="btn" href="#rsvp" data-checkout data-patron>Join the salon <span class="ar">→</span></a>
     </div>
     <dl class="facts rv">
       <div><dt class="k">When</dt><dd>Sunday, December 6</dd></div>
-      <div><dt class="k">Doors</dt><dd>6 pm until late</dd></div>
-      <div><dt class="k">Where</dt><dd>Air Mia, Miami</dd></div>
-      <div><dt class="k">Entry</dt><dd>Free for members</dd></div>
+      <div><dt class="k">Doors</dt><dd>6 pm until late · patrons from 4 pm</dd></div>
+      <div><dt class="k">Where</dt><dd>AIRE Miami, 111 NE 20th St</dd></div>
+      <div><dt class="k">Entry</dt><dd>Free for members · membership $1,000</dd></div>
     </dl>
   </section>
 </main>
@@ -370,9 +422,27 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <img class="logo" src="media/sensoria-logo.png" alt="Sensoria">
   <span>Seeing Things is hosted by Sensoria Research. An evening of talks, art and music. No substances are provided or used at this event.</span>
   <a href="https://sensoriaresearch.org">sensoriaresearch.org</a>
-  <span class="credits">Boophone photographs: Hans Hillewaert, JMK and SAplants, CC BY-SA, via Wikimedia Commons. Figurine and mushroom images are illustrations.</span>
+  <span class="credits">Boophone photographs: Hans Hillewaert, JMK and SAplants, CC BY-SA, via Wikimedia Commons. Venue photographs: AIRE Miami. Figurine and mushroom images are illustrations.</span>
+  <ol class="sources">
+    <li id="src-1">Arora, D. (2008). Xiao Ren Ren: the "little people" of Yunnan. <i>Economic Botany</i> 62(3): 540–544.</li>
+    <li id="src-2">Domnauer, C. &amp; Dentinger, B. (2026). Phylogenomic systematics of <i>Lanmaoa</i> (Boletaceae) reveals cryptic biodiversity, resolves global evolutionary relationships, and suggests a novel psychoactive lineage. <i>Mycologia</i>. <a href="https://attheu.utah.edu/facultystaff/scientists-identify-mushroom-behind-tiny-people-hallucinations/">University of Utah summary</a></li>
+    <li id="src-3">Wu, G. et al. (2016, online 2015). Four new genera of the fungal family Boletaceae. <i>Fungal Diversity</i> 81: 1–24. <a href="https://doi.org/10.1007/s13225-015-0322-0">doi:10.1007/s13225-015-0322-0</a></li>
+    <li id="src-4">E.S. Elster, fieldwork notes from Lesotho, shared with permission.</li>
+    <li id="src-5">"Leshoma (<i>Boophone disticha</i>): southern Africa's visionary plant", McKenna Academy, after N. Gericke. <a href="https://mckenna.academy/leshoma-boophone-disticha-southern-africas-visionary-plant/">mckenna.academy</a></li>
+  </ol>
 </footer>
-<div class="draft">Draft · date, times, speakers and sources to confirm</div>
+
+<script>
+  /* The GHL checkout (Jeremy): members RSVP free, membership is $1,000, the salon is $1,000 more for members.
+     Paste the checkout URL(s) below; empty ones fall back to CHECKOUT_URL. Until then the buttons scroll to the RSVP section. */
+  const CHECKOUT_URL = "";    // members' free RSVP (and the fallback for the other two)
+  const MEMBERSHIP_URL = "";  // becoming a member, $1,000
+  const PATRON_URL = "";      // the salon, +$1,000 for members
+  document.querySelectorAll("[data-checkout]").forEach(a => {
+    const url = (a.hasAttribute("data-patron") && PATRON_URL) || (a.hasAttribute("data-member") && MEMBERSHIP_URL) || CHECKOUT_URL;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  });
+</script>
 
 <script>
 (() => {
