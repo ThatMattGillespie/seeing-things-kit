@@ -86,6 +86,24 @@ figcaption .k { color: var(--ink-2); }
 .cards .wide { grid-column: 1 / -1; }
 .link { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; font: 500 14.5px/1 var(--body); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
+/* poster, lineup post, email */
+.poster { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.poster .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.poster ul { margin: 14px 0 0 18px; color: var(--ink-2); display: grid; gap: 6px; }
+.slides { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+.slides figure { scroll-snap-align: start; }
+.slides figcaption b { font-size: 16px; }
+.lineup-copy { margin-top: 22px; }
+.email { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.email + .email { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--ink-3); }
+.email .stack { display: grid; gap: 0; }
+.email .stack figure { gap: 8px; margin-bottom: 14px; }
+.email .stack img { border-radius: 0; box-shadow: none; }
+.email .copy { grid-template-columns: minmax(0, 1fr); }
+.email h3 { font: 400 26px/1.1 var(--display); letter-spacing: -.02em; }
+.email .lead { color: var(--ink-2); margin: 6px 0 16px; max-width: 60ch; }
+@media (max-width: 820px) { .poster, .email { grid-template-columns: minmax(0, 1fr); } }
+
 /* music */
 .music { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 26px; background: var(--ink); color: var(--white); border-radius: 4px; }
 .music h3 { font-size: clamp(26px, 3vw, 34px); }
@@ -108,11 +126,6 @@ figcaption .k { color: var(--ink-2); }
 .block .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--ink-3); padding-top: 12px; }
 .chip { font: 400 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 8px; border-radius: 2px; background: var(--amber); color: var(--ink); white-space: nowrap; }
 
-/* earlier teasers */
-.teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.teasers figure .phone { border-radius: 4px; box-shadow: none; }
-.teasers figcaption { display: grid; gap: 4px; }
-.teasers figcaption span { font-size: 15px; color: var(--ink-2); }
 
 /* brand guide */
 .guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -143,8 +156,6 @@ footer { padding-block: 36px 56px; color: var(--ink-2); }
 @media (max-width: 820px) {
   .reel, .print, .site, .copy, .todo { grid-template-columns: minmax(0, 1fr); }
   .reel .phone { max-width: 340px; }
-  .teasers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .teasers figcaption span { display: none; }
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
@@ -179,7 +190,7 @@ section[id] { scroll-margin-top: 56px; }
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap k">
-    <a href="#reel">Reel</a><a href="#print">Flyer and end cards</a><a href="#music">Music</a><a href="#site">Event site</a><a href="#copy">Copy</a><a href="#earlier">Earlier teasers</a><a href="#open">To confirm</a><a href="#brand">Brand guide</a>
+    <a href="#reel">Reel</a><a href="#print">Flyer and end cards</a><a href="#poster">Poster</a><a href="#lineup">Lineup post</a><a href="#email">Email</a><a href="#music">Music</a><a href="#site">Event site</a><a href="#copy">Copy</a><a href="#open">To confirm</a><a href="#brand">Brand guide</a>
   </div>
 </nav>
 
@@ -248,6 +259,146 @@ section[id] { scroll-margin-top: 56px; }
           <p class="saveline" id="l-print" role="status"></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="s" id="poster">
+    <div class="wrap">
+      <div class="head">
+        <p class="k">Print · US letter</p>
+        <h2>Poster, 8.5 × 11 in</h2>
+        <p>The flyer, set for paper. Print the PDF at 100% (actual size). Everything that matters sits at least 3/8 in inside the edge, so office printers won't cut it. No prices on print.</p>
+      </div>
+      <div class="poster">
+        <figure>
+          <img src="media/seeing-things-poster-letter.png" alt="Seeing Things poster, letter size: tiny scientist figurines measuring a giant red-capped mushroom, a turquoise sticker saying free for Sensoria members, and the date, place, featured artist Alex Grey and RSVP address in a teal band" width="2550" height="3300" loading="lazy">
+        </figure>
+        <div>
+          <p>Two files: a PDF for printing, and a 300 dpi PNG for print shops or digital screens.</p>
+          <div class="row">
+            <button class="btn" type="button" data-file="media/seeing-things-poster-letter.pdf" data-name="seeing-things-poster-letter.pdf" data-line="l-poster">Save .pdf</button>
+            <button class="btn ghost" type="button" data-file="media/seeing-things-poster-letter.png" data-name="seeing-things-poster-letter.png" data-line="l-poster">Save .png</button>
+          </div>
+          <p class="saveline" id="l-poster" role="status"></p>
+          <ul>
+            <li>PDF: letter, one page, for printing</li>
+            <li>PNG: 2550 × 3300, 300 dpi</li>
+            <li>RSVP is printed as text (art.sensoriaresearch.org). A QR code can be added on request.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="lineup">
+    <div class="wrap">
+      <div class="head">
+        <p class="k">Instagram · carousel · 4:5</p>
+        <h2>Lineup post</h2>
+        <p>Six slides introducing the artists, in order. Post all six as one carousel. Scroll sideways to see them all.</p>
+      </div>
+      <div class="slides">
+          <figure>
+            <img src="media/seeing-things-lineup-1.png" alt="Lineup post, slide 1 of 6: Cover. Painting live: the four artists and their work" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>1 · Cover</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-1.png" data-name="seeing-things-lineup-1.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+          <figure>
+            <img src="media/seeing-things-lineup-2.png" alt="Lineup post, slide 2 of 6: Alex Grey. Featuring: Psychedelic Healing, 2021" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>2 · Alex Grey</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-2.png" data-name="seeing-things-lineup-2.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+          <figure>
+            <img src="media/seeing-things-lineup-3.png" alt="Lineup post, slide 3 of 6: Allyson Grey. Pearlescent Secret Writing in Spectral Rain, 2024" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>3 · Allyson Grey</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-3.png" data-name="seeing-things-lineup-3.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+          <figure>
+            <img src="media/seeing-things-lineup-4.png" alt="Lineup post, slide 4 of 6: Luke Schroeder. A painting on canvas" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>4 · Luke Schroeder</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-4.png" data-name="seeing-things-lineup-4.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+          <figure>
+            <img src="media/seeing-things-lineup-5.png" alt="Lineup post, slide 5 of 6: Thumpah Lee. Lead artist on Labcoat #8" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>5 · Thumpah Lee</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-5.png" data-name="seeing-things-lineup-5.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+          <figure>
+            <img src="media/seeing-things-lineup-6.png" alt="Lineup post, slide 6 of 6: The night. Sun, Dec 6, 6 pm, AIRE Miami, featuring Alex Grey" width="1080" height="1350" loading="lazy">
+            <figcaption><span><b>6 · The night</b></span><button class="link" type="button" data-file="media/seeing-things-lineup-6.png" data-name="seeing-things-lineup-6.png" data-line="l-lineup">Save</button></figcaption>
+          </figure>
+      </div>
+      <p class="saveline" id="l-lineup" role="status"></p>
+      <div class="copy lineup-copy"><div class="block">
+        <p class="k">Caption · draft</p>
+        <pre id="c-lineup">Painting live at Seeing Things.
+
+Alex Grey, Allyson Grey, Luke Schroeder and Thumpah Lee paint Labcoat #8 from the moment doors open, and keep going through the night. Alex Grey also speaks.
+
+Sun, Dec 6 · 6 pm · AIRE Miami · Miami Art Week
+Free for Sensoria members. RSVP: link in bio.</pre>
+        <div class="foot"><span class="chip">Tag the artists</span><button class="link" type="button" data-copy="c-lineup">Copy</button></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="s" id="email">
+    <div class="wrap">
+      <div class="head">
+        <p class="k">Email · 600 px wide</p>
+        <h2>Email sections</h2>
+        <p>Image blocks for GHL emails, saved at twice the size so they stay sharp on phones. Put the words people must read in the email as text too (the copy sits next to each block): some inboxes hide images until asked.</p>
+      </div>
+      <div class="email">
+        <figure>
+          <img src="media/seeing-things-email-header.png" alt="Email header: Seeing Things, Frontier Phenomenology at Miami Art Week. Tiny scientist figurines around a giant mushroom. Sun Dec 6, 6 pm, AIRE Miami, featuring Alex Grey. Free for Sensoria members." width="1200" height="1560" loading="lazy">
+          <figcaption><span><b>Standalone header</b><span class="k">600 × 780 · saved at 2x</span></span><button class="link" type="button" data-file="media/seeing-things-email-header.png" data-name="seeing-things-email-header.png" data-line="l-email">Save</button></figcaption>
+        </figure>
+        <div>
+          <h3>Standalone header</h3>
+          <p class="lead">One image that carries the whole invitation. Use it alone for a short email, with the text below.</p>
+          <div class="copy"><div class="block">
+            <p class="k">Text to go with it · link the image to art.sensoriaresearch.org</p>
+            <pre id="c-email-header">Subject: Seeing Things · Miami Art Week, Sun, Dec 6
+Preview: Two psychedelics science has yet to map, Alex Grey painting live, and a night under the open sky.
+
+Sensoria will be the first to map two psychedelics science has never studied. On Sunday, December 6, during Miami Art Week, meet the researchers, hear what people have reported, watch Alex Grey and three more artists paint Labcoat #8 live, then stay for the party.
+
+AIRE Miami, 111 NE 20th St, Edgewater. Doors 6 pm.
+Free for Sensoria members. Not a member yet? Membership starts at $100 a month: sensoriaresearch.org/membership
+
+RSVP: art.sensoriaresearch.org</pre>
+            <div class="foot"><span class="chip">Draft</span><button class="link" type="button" data-copy="c-email-header">Copy</button></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="email">
+        <div class="stack">
+            <figure><img src="media/seeing-things-email-minimal.png" alt="Email header: Seeing Things, Sun Dec 6, 6 pm, AIRE Miami, featuring Alex Grey" width="1200" height="400" loading="lazy"><figcaption><span><b>Minimal header</b><span class="k">600 × 200</span></span><button class="link" type="button" data-file="media/seeing-things-email-minimal.png" data-name="seeing-things-email-minimal.png" data-line="l-email">Save</button></figcaption></figure>
+            <figure><img src="media/seeing-things-email-studies.png" alt="Two substances, never mapped: a mushroom linked to visions of tiny people, and a bulb said to show ancestors, but only in mirrors" width="1200" height="1200" loading="lazy"><figcaption><span><b>The substances</b><span class="k">600 × 600</span></span><button class="link" type="button" data-file="media/seeing-things-email-studies.png" data-name="seeing-things-email-studies.png" data-line="l-email">Save</button></figcaption></figure>
+            <figure><img src="media/seeing-things-email-artists.png" alt="The artists painting Labcoat #8 live: Alex Grey, Allyson Grey, Luke Schroeder and Thumpah Lee" width="1200" height="720" loading="lazy"><figcaption><span><b>The artists</b><span class="k">600 × 360</span></span><button class="link" type="button" data-file="media/seeing-things-email-artists.png" data-name="seeing-things-email-artists.png" data-line="l-email">Save</button></figcaption></figure>
+            <figure><img src="media/seeing-things-email-venue.png" alt="Open to the sky: AIRE Miami, 111 NE 20th St, an open-air club with a courtyard bar and a covered lounge" width="1200" height="1120" loading="lazy"><figcaption><span><b>The venue</b><span class="k">600 × 560</span></span><button class="link" type="button" data-file="media/seeing-things-email-venue.png" data-name="seeing-things-email-venue.png" data-line="l-email">Save</button></figcaption></figure>
+        </div>
+        <div>
+          <h3>Longer email, in four blocks</h3>
+          <p class="lead">A minimal header, then the substances, the artists and the venue, in that order. Put each block's text under its image, then close with the entry line and the RSVP link.</p>
+          <div class="copy"><div class="block">
+            <p class="k">Text for each block, with the link for its image</p>
+            <pre id="c-email-long">Minimal header (link: art.sensoriaresearch.org)
+Seeing Things: Frontier Phenomenology @ Miami Art Week. Sun, Dec 6 · 6 pm · AIRE Miami. Featuring Alex Grey.
+
+The substances (link: art.sensoriaresearch.org/#studies)
+Most of what science knows about psychedelics comes from a handful of substances. Hundreds more have never been studied. Sensoria will be the first to map two of them: Lanmaoa asiatica, a wild mushroom from Yunnan linked to visions of tiny people, and Boophone disticha, a southern African bulb whose visions are said to appear in mirrors. Cody Gibbons and Leo Christov-Moore present the science on the night.
+
+The artists (link: art.sensoriaresearch.org/#artists)
+Alex Grey, Allyson Grey, Luke Schroeder and Thumpah Lee paint Labcoat #8 live, from doors at 6 pm through the night. Alex Grey also speaks.
+
+The venue (link: art.sensoriaresearch.org/#venue)
+AIRE Miami is an open-air club in Edgewater, on the bay between Downtown and the Design District: trees and sky over the floor, a courtyard bar and a covered lounge. 111 NE 20th St, Miami.
+
+Close
+Free for Sensoria members. Not a member yet? Membership starts at $100 a month: sensoriaresearch.org/membership
+RSVP: art.sensoriaresearch.org</pre>
+            <div class="foot"><span class="chip">Draft</span><button class="link" type="button" data-copy="c-email-long">Copy</button></div>
+          </div></div>
+        </div>
+      </div>
+      <p class="saveline" id="l-email" role="status"></p>
     </div>
   </section>
 
@@ -361,21 +512,6 @@ Meet the researchers. Hear what people saw. Then the party.
 Free for Sensoria members. Link in bio.</pre>
           <div class="foot"><span class="chip">Draft</span><button class="link" type="button" data-copy="c-lines">Copy</button></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="s" id="earlier">
-    <div class="wrap">
-      <div class="head">
-        <p class="k">Superseded · kept for reference</p>
-        <h2>Earlier teasers</h2>
-        <p>The first three short teasers. They show the event page in motion but don't say what you get on the night, so the reel above replaces them. Don't post these.</p>
-      </div>
-      <div class="teasers">
-        <figure><div class="phone"><video src="media/seeing-things-teaser-a.mp4" poster="media/seeing-things-teaser-a-poster.jpg" controls playsinline preload="none"></video></div><figcaption><b>A · Title first</b><span>10.5 s, with the Miami music</span></figcaption></figure>
-        <figure><div class="phone"><video src="media/seeing-things-teaser-b.mp4" poster="media/seeing-things-teaser-b-poster.jpg" controls playsinline preload="none"></video></div><figcaption><b>B · The little friend</b><span>8.1 s, no music</span></figcaption></figure>
-        <figure><div class="phone"><video src="media/seeing-things-teaser-c.mp4" poster="media/seeing-things-teaser-c-poster.jpg" controls playsinline preload="none"></video></div><figcaption><b>C · The mirror</b><span>8.5 s, no music</span></figcaption></figure>
       </div>
     </div>
   </section>
